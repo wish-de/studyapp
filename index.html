@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StudyNest — Cozy AI Study Room</title>
+    <meta
+      name="description"
+      content="A cozy gamified AI study room with timers, goals, notes, rewards, pets, ranks, and AI study tools."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app" class="app bg-cozy-cafe">
+      <div class="ambient-layer" aria-hidden="true">
+        <span class="sparkle s1">✦</span>
+        <span class="sparkle s2">✧</span>
+        <span class="sparkle s3">✦</span>
+        <span class="sparkle s4">✧</span>
+        <span class="orb orb-one"></span>
+        <span class="orb orb-two"></span>
+      </div>
+
+      <aside class="sidebar" aria-label="Main navigation">
+        <div class="brand">
+          <div class="brand-mark">🐾</div>
+          <div>
+            <h1>StudyNest</h1>
+            <p>study to grow your world</p>
+          </div>
+        </div>
+
+        <button class="nav-item active" data-view="study-room" aria-label="Open study room">
+          <span>🏡</span><span>Study room</span>
+        </button>
+        <button class="nav-item" id="openNotesBtn" aria-label="Open notes">
+          <span>📚</span><span>Notes drawer</span>
+        </button>
+        <button class="nav-item" data-view="goals" aria-label="Open goals">
+          <span>🎯</span><span>Goals</span>
+        </button>
+        <button class="nav-item" data-view="pets" aria-label="Open pets">
+          <span>🐣</span><span>Pets</span>
+        </button>
+        <button class="nav-item" data-view="shop" aria-label="Open shop">
+          <span>🛍️</span><span>Shop</span>
+        </button>
+        <button class="nav-item" data-view="rewards" aria-label="Open rewards">
+          <span>🏆</span><span>Rewards</span>
+        </button>
+        <button class="nav-item" data-view="social" aria-label="Open friends and chat">
+          <span>💬</span><span>Friends</span>
+        </button>
+        <button class="nav-item" data-view="settings" aria-label="Open settings">
+          <span>⚙️</span><span>Settings</span>
+        </button>
+
+        <div class="mini-profile glass-card">
+          <div class="avatar" id="profileAvatar">W</div>
+          <div>
+            <strong id="profileName">Wish</strong>
+            <small id="profileRank">Seedling Scholar</small>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-shell">
+        <header class="topbar glass-card">
+          <div>
+            <p class="eyebrow" id="todayText">Wednesday focus session</p>
+            <h2 id="greeting">Good evening, bestie ✨</h2>
+          </div>
+          <div class="top-stats">
+            <div class="stat-pill"><span>🪙</span><strong id="coinCount">0</strong></div>
+            <div class="stat-pill"><span>⭐</span><strong id="xpCount">0 XP</strong></div>
+            <div class="stat-pill"><span>🔥</span><strong id="streakCount">0d</strong></div>
+          </div>
+        </header>
+
+        <section id="view-study-room" class="view active-view">
+          <section class="hero-grid">
+            <div class="study-space glass-card">
+              <div class="room-toolbar">
+                <div>
+                  <p class="eyebrow">Your cozy space</p>
+                  <h3 id="roomTitle">Cozy Cafe</h3>
+                </div>
+                <select id="backgroundSelect" aria-label="Select background"></select>
+              </div>
+
+              <div class="room-scene">
+                <div class="window">
+                  <div class="moon"></div>
+                  <div class="cloud cloud-a"></div>
+                  <div class="cloud cloud-b"></div>
+                </div>
+                <div class="shelf">
+                  <span>📗</span><span>🪴</span><span>🕯️</span><span>📘</span>
+                </div>
+                <div class="desk">
+                  <div class="lamp"></div>
+                  <div class="book-stack">📖</div>
+                  <div class="mug">☕</div>
+                </div>
+                <div class="pet-area" id="petArea" aria-live="polite"></div>
+                <div class="pet-speech" id="petSpeech">Ready when you are, bestie.</div>
+              </div>
+            </div>
+
+            <div class="timer-panel glass-card">
+              <div class="section-head">
+                <div>
+                  <p class="eyebrow">Focus timer</p>
+                  <h3>Lock in gently</h3>
+                </div>
+                <button class="ghost-btn" id="completeSessionBtn">Finish + reward</button>
+              </div>
+
+              <div class="timer-ring" aria-label="Study timer">
+                <svg viewBox="0 0 220 220" class="timer-svg" aria-hidden="true">
+                  <circle cx="110" cy="110" r="96" class="ring-bg"></circle>
+                  <circle cx="110" cy="110" r="96" class="ring-progress" id="timerProgress"></circle>
+                </svg>
+                <div class="timer-time" id="timerTime">25:00</div>
+              </div>
+
+              <div class="timer-modes">
+                <button class="mode-btn active" data-minutes="25">Pomodoro</button>
+                <button class="mode-btn" data-minutes="50">Deep 50</button>
+                <button class="mode-btn" data-minutes="10">Quick 10</button>
+                <button class="mode-btn" data-minutes="0">Stopwatch</button>
+              </div>
+
+              <div class="timer-controls">
+                <button class="primary-btn" id="startPauseBtn">Start</button>
+                <button class="secondary-btn" id="resetTimerBtn">Reset</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="dashboard-grid">
+            <article class="glass-card rank-card">
+              <div class="section-head">
+                <div>
+                  <p class="eyebrow">Rank journey</p>
+                  <h3 id="rankName">Seedling Scholar</h3>
+                </div>
+                <div class="rank-badge" id="rankBadge">🌱</div>
+              </div>
+              <p id="rankProgressText">0h studied · 5h until next rank</p>
+              <div class="progress-track"><div class="progress-fill" id="rankFill"></div></div>
+            </article>
+
+            <article class="glass-card goal-card">
+              <div class="section-head">
+                <div>
+                  <p class="eyebrow">Today’s goals</p>
+                  <h3>Sticky notes</h3>
+                </div>
+                <button class="ghost-btn" data-view="goals">Open</button>
+              </div>
+              <div id="goalPreview" class="goal-preview"></div>
+            </article>
+
+            <article class="glass-card notes-card">
+              <div class="section-head">
+                <div>
+                  <p class="eyebrow">Notebook</p>
+                  <h3 id="currentNoteTitle">No note selected</h3>
+                </div>
+                <button class="ghost-btn" id="openNotesBtn2">Open notes</button>
+              </div>
+              <p id="currentNotePreview">Open the notes drawer to create notebooks and write unlimited pages.</p>
+            </article>
+          </section>
+        </section>
+
+        <section id="view-goals" class="view">
+          <div class="glass-card page-card">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Goals</p>
+                <h2>Write it. Study it. Reward it.</h2>
+              </div>
+            </div>
+            <form id="goalForm" class="inline-form">
+              <input id="goalInput" type="text" placeholder="Example: Study physics for 45 minutes" />
+              <select id="goalRewardType">
+                <option value="study">Study</option>
+                <option value="notes">Notes</option>
+                <option value="quiz">Quiz</option>
+                <option value="exam">Exam prep</option>
+              </select>
+              <button class="primary-btn" type="submit">Add goal</button>
+            </form>
+            <div id="goalsList" class="cards-list"></div>
+          </div>
+        </section>
+
+        <section id="view-pets" class="view">
+          <div class="glass-card page-card">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Pets</p>
+                <h2>Your study companions</h2>
+              </div>
+            </div>
+            <div id="ownedPetsGrid" class="shop-grid"></div>
+          </div>
+        </section>
+
+        <section id="view-shop" class="view">
+          <div class="glass-card page-card">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Shop</p>
+                <h2>Spend coins on pets, snacks, toys and rooms</h2>
+              </div>
+              <div class="stat-pill"><span>🪙</span><strong id="shopCoins">0</strong></div>
+            </div>
+            <div class="shop-tabs">
+              <button class="shop-tab active" data-shop="pets">Pets</button>
+              <button class="shop-tab" data-shop="items">Food & toys</button>
+              <button class="shop-tab" data-shop="backgrounds">Backgrounds</button>
+            </div>
+            <div id="shopGrid" class="shop-grid"></div>
+          </div>
+        </section>
+
+        <section id="view-rewards" class="view">
+          <div class="glass-card page-card">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Rewards</p>
+                <h2>Achievements and study history</h2>
+              </div>
+            </div>
+            <div class="achievement-grid" id="achievementGrid"></div>
+            <h3 class="subheading">Recent rewards</h3>
+            <div id="rewardLog" class="cards-list compact"></div>
+          </div>
+        </section>
+
+
+        <section id="view-social" class="view">
+          <div class="glass-card page-card social-card">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Friends & live study</p>
+                <h2>Study together online</h2>
+              </div>
+              <button class="ghost-btn" id="refreshSocialBtn">Refresh</button>
+            </div>
+
+            <div class="social-setup-grid">
+              <article class="social-panel">
+                <h3>Online setup</h3>
+                <p id="socialConnectionText">Local mode. Add Supabase settings to enable friends, online status and chat.</p>
+                <label>
+                  Supabase project URL
+                  <input id="supabaseUrlInput" type="text" placeholder="https://your-project.supabase.co" />
+                </label>
+                <label>
+                  Supabase anon public key
+                  <input id="supabaseAnonKeyInput" type="password" placeholder="eyJ... public anon key" />
+                </label>
+                <button class="primary-btn" id="saveSocialConfigBtn">Save online settings</button>
+                <small>The anon key is okay to use in the browser when Row Level Security is enabled. Never paste service-role keys here.</small>
+              </article>
+
+              <article class="social-panel" id="authPanel">
+                <h3>Sign up / log in</h3>
+                <form id="socialSignupForm" class="social-form">
+                  <input id="signupEmail" type="email" placeholder="Email" autocomplete="email" />
+                  <input id="signupPassword" type="password" placeholder="Password" autocomplete="new-password" />
+                  <input id="signupUsername" type="text" placeholder="Username, e.g. wish" />
+                  <button class="primary-btn" type="submit">Create account</button>
+                </form>
+                <form id="socialLoginForm" class="social-form">
+                  <input id="loginEmail" type="email" placeholder="Email" autocomplete="email" />
+                  <input id="loginPassword" type="password" placeholder="Password" autocomplete="current-password" />
+                  <button class="secondary-btn" type="submit">Log in</button>
+                </form>
+              </article>
+
+              <article class="social-panel profile-online-card" id="onlineProfilePanel">
+                <h3>Your online profile</h3>
+                <div class="online-profile-row">
+                  <div class="avatar" id="onlineAvatar">W</div>
+                  <div>
+                    <strong id="onlineDisplayName">Not logged in</strong>
+                    <p id="onlineEmailText">Connect Supabase and log in.</p>
+                  </div>
+                </div>
+                <label>
+                  Username
+                  <input id="onlineUsernameInput" type="text" placeholder="your_username" />
+                </label>
+                <label>
+                  Status
+                  <input id="onlineStatusInput" type="text" placeholder="Studying softly ✨" />
+                </label>
+                <div class="button-row">
+                  <button class="primary-btn" id="saveOnlineProfileBtn">Save profile</button>
+                  <button class="ghost-btn" id="logoutSocialBtn">Log out</button>
+                </div>
+              </article>
+            </div>
+
+            <div class="social-workspace">
+              <aside class="friends-panel glass-card">
+                <div class="section-head compact-head">
+                  <div>
+                    <p class="eyebrow">Add friends</p>
+                    <h3>Find your study people</h3>
+                  </div>
+                </div>
+                <form id="friendForm" class="mini-form">
+                  <input id="friendSearchInput" type="text" placeholder="@username or email" />
+                  <button type="submit">＋</button>
+                </form>
+
+                <h4>Requests</h4>
+                <div id="pendingRequests" class="cards-list compact social-list"></div>
+
+                <h4>Friends</h4>
+                <div id="friendsList" class="cards-list compact social-list"></div>
+              </aside>
+
+              <section class="chat-panel glass-card">
+                <div class="chat-header" id="chatHeader">
+                  <div>
+                    <p class="eyebrow">Direct messages</p>
+                    <h3>Choose a friend</h3>
+                  </div>
+                </div>
+                <div id="chatMessages" class="chat-messages"></div>
+                <form id="chatForm" class="chat-form">
+                  <input id="chatInput" type="text" placeholder="Text your study buddy..." maxlength="2000" />
+                  <button class="primary-btn" type="submit">Send</button>
+                </form>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-settings" class="view">
+          <div class="glass-card page-card settings-card">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Settings</p>
+                <h2>Personal touches</h2>
+              </div>
+            </div>
+            <label>
+              Display name
+              <input id="displayNameInput" type="text" placeholder="Your name" />
+            </label>
+            <label>
+              AI tutor personality
+              <select id="aiPersonaSelect">
+                <option value="gentle">Gentle bestie</option>
+                <option value="professor">Strict professor</option>
+                <option value="exam">Exam coach</option>
+                <option value="simple">Simple explainer</option>
+              </select>
+            </label>
+            <label>
+              Optional AI backend endpoint
+              <input id="aiEndpointInput" type="text" placeholder="/api/ai or deployed endpoint" />
+              <small>Keep OpenAI keys on a server only. This app includes a server example file.</small>
+            </label>
+            <button class="primary-btn" id="saveSettingsBtn">Save settings</button>
+          </div>
+        </section>
+      </main>
+
+      <aside class="notes-drawer" id="notesDrawer" aria-label="Notes drawer" aria-hidden="true">
+        <div class="drawer-header">
+          <div>
+            <p class="eyebrow">Notes drawer</p>
+            <h2>Unlimited notebooks</h2>
+          </div>
+          <button class="icon-btn" id="closeNotesBtn" aria-label="Close notes">✕</button>
+        </div>
+        <div class="notes-layout">
+          <section class="notebook-panel">
+            <form id="notebookForm" class="mini-form">
+              <input id="notebookName" type="text" placeholder="New notebook" />
+              <button type="submit">＋</button>
+            </form>
+            <div id="notebooksList" class="notebooks-list"></div>
+          </section>
+          <section class="pages-panel">
+            <form id="noteForm" class="mini-form">
+              <input id="noteTitle" type="text" placeholder="New page title" />
+              <button type="submit">＋</button>
+            </form>
+            <div id="notesList" class="notes-list"></div>
+          </section>
+          <section class="editor-panel">
+            <div class="editor-toolbar">
+              <input id="activeNoteTitle" type="text" placeholder="Choose or create a note" />
+              <div>
+                <button class="ghost-btn" id="aiSummarizeNoteBtn">AI summarize</button>
+                <button class="ghost-btn" id="aiQuestionsNoteBtn">AI questions</button>
+              </div>
+            </div>
+            <textarea id="noteEditor" placeholder="Write anything here — lecture notes, exam plans, messy thoughts, formulas, reminders..."></textarea>
+          </section>
+        </div>
+      </aside>
+
+      <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+      <button class="ai-fab" id="aiFab" aria-label="Open AI tutor">
+        <span>✨</span>
+      </button>
+
+      <aside class="ai-panel glass-card" id="aiPanel" aria-label="AI study assistant" aria-hidden="true">
+        <div class="ai-header">
+          <div>
+            <p class="eyebrow">AI study buddy</p>
+            <h3>NestAI</h3>
+          </div>
+          <button class="icon-btn" id="closeAiBtn" aria-label="Close AI panel">✕</button>
+        </div>
+        <div class="quick-actions">
+          <button data-ai-action="summarize">Summarize note</button>
+          <button data-ai-action="flashcards">Make flashcards</button>
+          <button data-ai-action="exam">Exam questions</button>
+          <button data-ai-action="mark">Mark answer</button>
+        </div>
+        <div id="aiMessages" class="ai-messages"></div>
+        <form id="aiForm" class="ai-form">
+          <textarea id="aiInput" rows="2" placeholder="Ask me anything about your notes..."></textarea>
+          <button class="primary-btn" type="submit">Send</button>
+        </form>
+      </aside>
+
+      <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "studynest-ai-server",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "ai-server": "node server-openai-example.js"
+  },
+  "dependencies": {
+    "cors": "latest",
+    "dotenv": "latest",
+    "express": "latest",
+    "openai": "latest"
+  }
+}
